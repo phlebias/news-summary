@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  news-fillet:
+    build: .
+    container_name: telegraph-fillet
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      - ./output:/app/output
+      - ./cookies.json:/app/cookies.json
+    environment:
+      # If running via cron inside container:
+      - SCHEDULE_RULE=0 5 * * *
+      - TZ=Europe/London
+      - PUPPETEER_EXECUTABLE_PATH=/usr/bin/chromium
+    # Remove the argument below if you want to run it via host cron instead
+    command: [ "node", "index.js", "--schedule" ]
